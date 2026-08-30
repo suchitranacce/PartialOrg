@@ -1,0 +1,80 @@
+<apex:page controller="ATAGeneratorNew"  action="{!Jobaccess}">
+    <apex:form id="tabForm1">
+        <apex:image url="{!$Resource.Canopy_Logo}" style="position: absolute;  right: 10px; max-width:250px;max-height250px;"/>
+        <apex:pageBlock title="ATL Job Submission:">
+            <apex:pageMessage title="Note:" summary="Territory hierarchy and user alignments are pre-requisites for this tool usage" severity="info"/>
+            <apex:pageMessages id="msgId"/>
+            <style>
+                .title
+                {
+                font-size: 10px;
+                font-weight: 500;
+                margin-top: 0px;
+                margin-bottom: 20px;
+                width: 100%;
+                }
+            </style>
+            <apex:outputPanel layout="block" >
+                <apex:pageBlockSection title="Rules Execution" columns="1">
+                    <apex:commandButton id="ruleexecution" title="Click to execute Rules"  value="Rule Execution" action="{!Ruleaccess}" rerender="msgId"/>
+                </apex:pageBlockSection>
+            </apex:outputPanel>
+            <apex:outputPanel layout="block" >
+                <apex:pageBlockSection title="Select Criteria to trigger ATL" columns="1"> 
+                    <apex:selectList label="Category" title="Select The Category to Run the Job" value="{!selectedCategory}" size="1" multiselect="false" required="true">
+                        <apex:selectOption itemLabel="All" itemValue="All"/>
+                        <apex:selectOption itemLabel="Alignment based on Geo and Speciality" itemValue="A"/>
+                        <apex:selectOption itemLabel="Alignment based on Speciality only" itemValue="B"/>
+                        <apex:selectOption itemLabel="Alignment based on Geo only" itemValue="C"/>
+                        <apex:selectOption itemLabel="Alignment based on Parent Account" itemValue="D"/>
+                        <apex:selectOption itemLabel="Alignment based on Child Account" itemValue="E"/>
+                    </apex:selectList>
+                    <apex:selectList label="Country" title="Select The Country to assign the terriroties" value="{!selectedCountry}" size="1" multiselect="false" required="true">
+                        <apex:selectOption itemLabel="All" itemValue="All"/>
+                        <apex:selectOption itemLabel="USA" itemValue="US"/>
+                        <apex:selectOption itemLabel="United Kingdom" itemValue="UK"/>
+                    </apex:selectList>
+                    <apex:selectList label="Evaluate Product Metrics" title="Select Yes to evaluate Product Metrics" value="{!selectedProdMetrics}" size="1" multiselect="false" required="false">
+                        <apex:selectOption itemLabel="None" itemValue="None"/>    
+                        <apex:selectOption itemLabel="Yes" itemValue="Yes"/>
+                        <apex:selectOption itemLabel="No" itemValue="No"/>                        
+                    </apex:selectList>
+                    <apex:inputCheckbox label="Send Email Notification?" value="{!sendEmail}"/>
+                    <apex:inputCheckbox label="Preview Account Territory Assignment" value="{!previewATL}"/>
+                    <apex:commandButton id="triggerJob" title="Click to execute the ATL Job for above criteria"  value="Trigger Job" action="{!prepareTrigger}" rerender="msgId"/>
+                </apex:pageBlockSection>                
+            </apex:outputPanel>
+        </apex:pageBlock>
+        <apex:pageBlock title="Account Territory Realignment for Inactivated/Deleted Address:">        
+            <apex:pageMessages id="msgId"/>
+            <apex:pageBlockSection title="Click the Realign button to remove associated Territory for inactivated Addresses of Account">                
+                <apex:commandButton id="Realign" value="Realign" action="{!RealignTerritory}" rerender="msgId"/>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        <apex:pageBlock id="test">
+            <apex:outputPanel layout="block" >
+                <apex:pageBlockSection title="ATLJobDetails" id="pgTb20">                
+                    <apex:OutputPanel >              
+                        <apex:commandbutton value="Refresh" action="{!Jobaccess}" reRender="pgTb20"/>
+                        <apex:outputPanel id="pgTbl0">
+                            <apex:pageBlockTable value="{!JobDetails}" var="a" style="width:1650px" >
+                                <apex:column >
+                                    <apex:outputLink value="/{!a.Id}" style="width:450px">{!a.Id} </apex:outputLink>
+                                </apex:column>
+                                <apex:column value="{!a.Name}" style="width:120px"/>
+                                <apex:column value="{!a.createddate}" style="width:120px"/>
+                                <apex:column value="{!a.lastmodifieddate}" title="Job End Date" style="width:120px"/>
+                                <apex:column value="{!a.Job_Category__c}" style="width:220px"/>
+                                <apex:column value="{!a.Country__c}"/>
+                                <apex:column value="{!a.Product_Metrics_Check__c}" style="width:80px"/>
+                                <apex:column value="{!a.Status__c}" style="width:220px"/>
+                                <apex:column value="{!a.Error__c}" style="width:360px"/>
+                                <apex:inputCheckbox label="Reviewed?" value="{!ReviewVal}"/>
+                            </apex:pageBlockTable> 
+                        </apex:outputPanel>
+                    </apex:OutputPanel>
+                </apex:pageBlockSection>
+            </apex:outputPanel>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

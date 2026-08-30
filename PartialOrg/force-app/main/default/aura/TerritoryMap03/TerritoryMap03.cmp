@@ -1,0 +1,74 @@
+<aura:component controller="TerritoryList03" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <!-- attributes -->
+    <aura:attribute name="mapMarkers" type="Object"/>
+    <aura:attribute name="markersTitle" type="String" />
+    
+    <aura:attribute name="mapMarkersData" type="Object"/>
+    <aura:attribute name="markersTitleData" type="String" />
+    
+    <aura:attribute name="Territorys" type="Territory2[]" />
+    
+    <aura:attribute name="Territoryassigned" type="String" />
+    <aura:attribute name="accsize" type="Integer" />
+    <aura:attribute name="usersize" type="Integer" />
+    
+    <aura:attribute name="PageNumber" type="integer" default="1"/>
+    <aura:attribute name="TotalPages" type="integer" default="0"/>
+    <aura:attribute name="TotalRecords" type="integer" default="0"/>
+    <aura:attribute name="RecordStart" type="integer" default="0"/>
+    <aura:attribute name="RecordEnd" type="integer" default="0"/>
+    <aura:attribute name="pageSize" type="integer" default="2"/>
+    
+    <aura:attribute name="displaySave" type="boolean" default="false" description="Displays Save button if changed"/>
+    
+    <!-- handlers-->
+    <aura:handler name="init" value="{! this }" action="{! c.doinit }"/>
+    <lightning:card>
+        <div class="slds-m-around_xx-large">
+            <lightning:select aura:id="Territory" name="Territory" label="Territory" onchange="{! c.Onchnagehandler }" >
+                <option value="">--None--</option>
+                <aura:iteration items="{!v.Territorys}" var="item">
+                    <option value="{!item.Name}" label="{!item.Name}" >
+                        {!item.Name}
+                    </option>
+                </aura:iteration>
+            </lightning:select>
+            <lightning:card>
+                <div></div>
+                <aura:if isTrue="{!v.displaySave}">
+                    <p style="color:blue;font-size:18px;">{!v.Territoryassigned} territory has {!v.accsize} accounts and {!v.usersize} users </p>
+                </aura:if>
+            </lightning:card>
+            
+            <lightning:layout pullToBoundary="medium">
+                <lightning:layoutItem flexibility = "auto" padding="horizontal-small">
+                    <div class="custom-box">
+                        <!-- the map component -->
+                        <lightning:map 
+                                       mapMarkers="{! v.mapMarkers }"
+                                       markersTitle="{!v.markersTitle}" />
+                    </div>
+                </lightning:layoutItem>
+                <lightning:layoutItem flexibility = "auto" padding="horizontal-small">
+                    <div class="custom-box">
+                        <!-- the map component -->
+                        <lightning:map 
+                                       mapMarkers="{! v.mapMarkersData}"
+                                       markersTitle="{!v.markersTitleData}" />
+                    </div>
+                </lightning:layoutItem>
+            </lightning:layout>
+            <div class="slds-clearfix">
+                <div class="slds-page-header" role="banner">
+                    <div class="slds-float_right">            
+                        <lightning:button disabled="{!v.PageNumber == 1}" variant="brand" aura:id="prevPage" label="Prev" onclick="{!c.handlePrev}" />            
+                        <lightning:button disabled="{!v.PageNumber == v.TotalPages}" aura:id="nextPage" variant="brand" label="Next" onclick="{!c.handleNext}"/>
+                    </div>
+                    <p>{!v.RecordStart}-{!v.RecordEnd} of {!v.TotalRecords} | Page {!v.PageNumber} of {!v.TotalPages}</p>
+                </div>
+            </div>
+        </div>
+    </lightning:card>
+    
+    
+</aura:component>

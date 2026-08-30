@@ -1,0 +1,52 @@
+<aura:component controller="TerritoryList_01" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <aura:registerEvent name="cmpEvent" type="c:TerritoryMapEvent"/>
+    <!-- attributes -->
+    <aura:attribute name="mapMarkers" type="Object"/>
+    <aura:attribute name="markersTitle" type="String" />
+    <aura:attribute name="listView" type="String" />
+    
+    <aura:attribute name="Territorys" type="Territory2[]" />
+    <aura:attribute name="selectedGenreList" type="List" default="[]" description="Selected Genre Picklist Values"/>
+    
+    <aura:attribute name="TerritorySize" type="list"/>
+    <aura:attribute name="columns" type="List"/>
+    
+    <aura:attribute name="Territoryassigned" type="string"/>
+    
+    <!-- handlers-->
+    <aura:handler name="init" value="{! this }" action="{! c.doinit }"/>
+    <!--<p> Territory Name {!v.Territoryassigned}</p>-->
+    <lightning:card>
+        <p class = "Heading"> Territory</p>
+        <lightning:button variant="base" label="Select All" title="Neutral action" onclick="{! c.handleClick }"/>
+        <lightning:dualListbox aura:id="Territory" name = "Territory" 
+                               sourceLabel="Available Territory"
+                               selectedLabel="Selected Territory"
+                               options="{!v.Territorys}"
+                               value="{!v.selectedGenreList}"
+                               onchange="{! c.Onchnagehandler }">
+            
+        </lightning:dualListbox>
+        <!-- the map component -->
+        <lightning:layout pullToBoundary="small">
+            <lightning:layoutItem size="8" flexibility = "auto" padding="horizontal-small">
+                <div class="custom-box">
+                    <!-- the map component -->
+                    <lightning:map 
+                                   mapMarkers="{! v.mapMarkers }"
+                                   listView="{!v.listView}"/>
+                </div>
+            </lightning:layoutItem>
+            
+            <lightning:layoutItem size="4" flexibility = "auto" padding="horizontal-small">
+                <lightning:datatable
+                                     keyField="id"
+                                     data="{! v.TerritorySize}"
+                                     columns="{! v.columns }"
+                                     hideCheckboxColumn="true"
+                                     onrowaction="{!c.onrowselection}"/>
+            </lightning:layoutItem>
+            
+        </lightning:layout>
+    </lightning:card>
+</aura:component>

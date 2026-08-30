@@ -1,0 +1,30 @@
+<!-- RuleViewComponent.cmp -->
+<aura:component controller="RuleViewController" implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickAction,lightning:actionOverride" access="global" >
+    <!-- Attributes -->
+    <aura:attribute name="rule" type="Rule__c"/>
+    
+    <!-- Initialization -->
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    
+    <!-- Display Fields -->
+    <lightning:card>
+        <!-- Display Fields -->
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-2">
+                <lightning:input label="Name" value="{!v.rule.Name}" readonly="true" />
+            </div>
+            <div class="slds-size_1-of-2">
+                <lightning:input type="date" label="Start Date" value="{!v.rule.Start_Date__c}" readonly="true" />
+            </div>
+            <div class="slds-size_1-of-2">
+                <lightning:input type="date" label="End Date" value="{!v.rule.End_Date__c}" readonly="true" />
+            </div>
+            <div class="slds-size_1-of-2">
+                <lightning:input label="Status" value="{!v.rule.Status__c}" readonly="true" />
+            </div>
+        </div>
+    </lightning:card>
+    
+    
+    
+</aura:component>

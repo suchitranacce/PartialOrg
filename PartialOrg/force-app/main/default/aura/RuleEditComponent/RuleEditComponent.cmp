@@ -1,0 +1,22 @@
+<!-- RuleEditComponent.cmp -->
+<aura:component controller="RuleEditComponentController" implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickAction,lightning:actionOverride" access="global" >
+    <!-- Attributes -->
+    <aura:attribute name="rule" type="Rule__c"/>
+    
+    <!-- Initialization -->
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    
+    
+
+    <!-- Input Fields -->
+    <lightning:input label="Name" value="{!v.rule.Name}" />
+    <lightning:input type="date" label="Start Date" value="{!v.rule.Start_Date__c}" />
+    <lightning:input type="date" label="End Date" value="{!v.rule.End_Date__c}" />
+    <lightning:input label="Status" value="{!v.rule.Status__c}" />
+
+    <!-- Buttons -->
+    <div class="slds-m-top_medium">
+        <lightning:button label="Save" variant="brand" onclick="{!c.saveRecord}" />
+        <lightning:button label="Cancel" onclick="{!c.cancel}" />
+    </div>
+</aura:component>

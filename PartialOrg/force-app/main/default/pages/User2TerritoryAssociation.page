@@ -1,0 +1,75 @@
+<apex:page controller="User2TerritoryAssociation" action="{!UserTerrAssoc}"> 
+    <apex:form >
+        <apex:image url="{!$Resource.Canopy_Logo}" style="position: absolute;  right: 10px; max-width:250px;max-height300px;"/>
+        <apex:pageBlock >
+            <apex:pageBlockSection title="Select User to Clone">                    
+                    <apex:OutputPanel >
+                        <apex:selectList title="User to clone" value="{!selecteduserId}" size="1" multiselect="false" required="true">
+                            <apex:selectOptions value="{!ListOfUser}" />
+                        </apex:selectList><br/>
+                        <apex:inputCheckbox value="{!createNewUser}" rendered="false">
+                            <apex:actionSupport event="onchange" reRender="newUserSection" id="rerenderNewUserSection"/>
+                        </apex:inputCheckbox>
+                        <apex:outputLabel rendered="false">Create new user ?</apex:outputLabel> <br/>
+                        <apex:inputCheckbox value="{!copyPS}"/>                            
+                        <apex:outputLabel >Copy selected user's permissions to new user ?</apex:outputLabel><br/>
+                        <apex:inputCheckbox value="{!copyproductSetup}"/>                            
+                        <apex:outputLabel >Copy selected user's mysetup to new user ?</apex:outputLabel><br/>
+                        <apex:inputCheckbox value="{!copyUserGroup}"/>                            
+                        <apex:outputLabel >Copy selected user's groups to new user ?</apex:outputLabel><br/>                        
+                    </apex:OutputPanel>
+             </apex:pageBlockSection>   
+            <apex:pageBlockSection title="New User Details" id="newUserSection">
+                <apex:OutputPanel >
+                    <apex:outputLabel >First Name : </apex:outputLabel><br/>
+                    <!--<apex:inputField label="First Name" value="{!newUser.firstName}" id="firstName" required="true"/><br/>-->
+                    <apex:inputText value="{!UsrFrstName}" label="UsrFrstName"/><br/>
+                    <apex:outputLabel >Last Name : </apex:outputLabel><br/>
+                    <!--<apex:inputField label="Last Name" value="{!newUser.LastName}" id="lastName"/><br/>-->
+                    <apex:inputText value="{!UsrLastName}" label="UsrLastName"/><br/>
+                    <apex:outputLabel >UserEmailId : </apex:outputLabel><br/>
+                    <!--<apex:inputField label="Email" value="{!newUser.email}" id="email"/><br/>-->
+                    <apex:inputText value="{!UserEmailId}" label="UserEmail"/><br/>
+                    <apex:outputLabel >UserName : </apex:outputLabel><br/>
+                    <!--<apex:inputField label="UserName" value="{!newUser.username}" id="userName"/><br/>-->
+                    <apex:inputText value="{!UsrName}" label="UserName"/><br/>
+                    <apex:outputLabel >Assign Territory : </apex:outputLabel><br/>
+                    <apex:selectList title="Assign Territory" value="{!selectedTerritory}" size="1" multiselect="false" required="true">
+                            <apex:selectOptions value="{!ListOfTerritory}" />
+                        </apex:selectList><br/><br/>
+                    <apex:commandButton id="submitNewUser" value="Create User" action="{!createNewUser}"/>
+                </apex:OutputPanel>            
+        	</apex:pageBlockSection>	
+        </apex:pageBlock>
+        <apex:pageBlock title="USer Territory Association/Dissociation:">        
+            <apex:pageMessages id="msgId"/>
+            <apex:pageBlockSection title="Click the button to Associate or Dissociate User Territory Association">                
+                <apex:OutputPanel >
+                   <apex:commandButton id="Associate" value="Associate" action="{!User2TerrAssoc}" rerender="msgId"/>
+                   <apex:commandButton id="Disassociate" value="Disassociate" action="{!User2TerrDisAssoc}" rerender="msgId"/>
+                </apex:OutputPanel>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+          <apex:pageBlock id="test">
+            <apex:outputPanel layout="block" >
+                <apex:pageBlockSection title="User Terr Association Details" id="pgTb20">                
+                <apex:OutputPanel >              
+        	<apex:commandbutton value="Refresh" action="{!UserTerrAssoc}" reRender="pgTb20"/>
+                    <apex:outputPanel id="pgTbl0">
+            <apex:pageBlockTable value="{!UserTerrDetails}" var="a" style="width:100%" >
+                <apex:column value="{!a.Name}"/>
+                <apex:column value="{!a.UserId__c}"/>
+                <apex:column value="{!a.TerritoryName__c}" title="Job End Date"/>
+				<apex:column value="{!a.StartDate__c}"/>
+                <apex:column value="{!a.EndDate__c}"/>
+                <apex:column value="{!a.Associate__c}"/>
+				<apex:column value="{!a.Status__c}"/>
+				<apex:column value="{!a.Error__c}" style="width:250px"/>
+            </apex:pageBlockTable> 
+              </apex:outputPanel>
+           </apex:OutputPanel>
+          </apex:pageBlockSection>
+          </apex:outputPanel>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

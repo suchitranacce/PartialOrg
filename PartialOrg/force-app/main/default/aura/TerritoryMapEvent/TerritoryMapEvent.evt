@@ -1,0 +1,4 @@
+<aura:event type="COMPONENT" description="Event template" >
+    <aura:attribute name="Territoryassigned" type="string"/>
+    <aura:attribute name="Display" type="boolean"/>
+</aura:event>

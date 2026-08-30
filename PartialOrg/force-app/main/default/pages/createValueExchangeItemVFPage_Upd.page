@@ -1,0 +1,41 @@
+<apex:page standardController="Value_Exchange_Item__c" recordSetVar="valueExchangeItems">
+      <apex:includeScript value="/support/console/63.0/integration.js"/>
+    <apex:includeLightning />
+    <div id="lightning"></div>
+    <script>
+        var closeButtonClicked = false; // Flag to prevent potential double navigation
+
+        $Lightning.use(
+            "c:createValueExchangeItemAuraApp_1",
+            function(){
+                $Lightning.createComponent(
+                    "c:createValueExchangeItemFormLwc1",
+                    {
+                        "accountId" : "{$CurrentPage.parameters.id}",
+                         "closeTab" :function() { // Callback function from LWC
+                            console.log('NewVF Page: Close button clicked in LWC, handling in VF page.');
+				 if (!closeButtonClicked) {
+                                console.log('VF Page: closeButtonClicked is false, proceeding with close logic.');
+                                closeButtonClicked = true;	
+
+
+ var closeSubtab = function closeSubtab(result) {
+            //Now that we have the tab ID, we can close it
+            var tabId = result.id;
+            sforce.console.closeTab(tabId);
+        };
+		
+            sforce.console.getEnclosingTabId(closeSubtab);
+        }
+        
+       
+		}
+						
+						 },
+                    "lightning"
+                );
+            }
+		
+        );
+    </script>
+</apex:page>

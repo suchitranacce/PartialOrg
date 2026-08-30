@@ -1,0 +1,88 @@
+<apex:page standardController="Value_Exchange_Item__c" recordSetVar="valueExchangeItems">
+      <apex:includeScript value="/support/console/63.0/integration.js"/>
+    <apex:includeLightning />
+    <div id="lightning"></div>
+    <script>
+        var closeButtonClicked = false; // Flag to prevent potential double navigation
+
+        $Lightning.use(
+            "c:createValueExchangeItemAuraApp",
+            function(){
+                $Lightning.createComponent(
+                    "c:createValueExchangeItemFormLwc",
+                    {
+                        "accountId" : "{$CurrentPage.parameters.id}",
+                        "closeTab" : function() { // Callback function from LWC
+                            console.log('NewVF Page: Close button clicked in LWC, handling in VF page.');
+                            if (!closeButtonClicked) {
+                                console.log('VF Page: closeButtonClicked is false, proceeding with close logic.');
+                                closeButtonClicked = true;
+
+                                var closeCurrentConsoleTab = function(result) {
+                                    console.log('VF Page: closeCurrentConsoleTab callback executed.');
+                                    if (result.success) {
+                                        console.log('VF Page: Successfully closed the Console tab.');
+                                    } else {
+                                        console.error('VF Page: Failed to close the Console tab.');
+                                        // Optionally try window.close() as a fallback
+                                        console.log('VF Page: Attempting window.close() as fallback.');
+                                        window.close();
+                                    }
+                                };
+
+                                var getCurrentTabId = function(result) {
+                                    console.log('VF Page: getCurrentTabId callback executed.');
+                                    if (result.id) {
+                                        console.log('VF Page: Current Console Tab ID:', result.id);
+                                        console.log('VF Page: Calling sforce.console.closeTab with ID:', result.id);
+                                        sforce.console.closeTab(result.id, closeCurrentConsoleTab);
+                                        console.log('VF Page: sforce.console.closeTab call initiated.');
+                                    } else {
+                                        console.error('VF Page: Could not get the current Console tab ID.');
+                                        // Fallback navigation if tab ID not found
+                                        console.log('VF Page: Falling back to other navigation methods.');
+                                        if (window.sforce && window.sforce.one) {
+                                            console.log('VF Page: Calling window.sforce.one.back().');
+                                            window.sforce.one.back();
+                                        } else {
+                                            console.log('VF Page: Calling window.history.back().');
+                                            window.history.back();
+                                        }
+                                        console.log('VF Page: Calling window.close() as final fallback.');
+                                        window.close();
+                                    }
+                                };
+
+                                // Check if sforce.console is available (running in a Console)
+                                if (typeof sforce !== 'undefined' && sforce.console) {
+                                    console.log('VF Page: sforce.console API is available. Calling getEnclosingTabId().');
+                                    sforce.console.getEnclosingTabId(getCurrentTabId);
+                                    console.log('VF Page: sforce.console.getEnclosingTabId call initiated.');
+                                } else {
+                                    console.warn('VF Page: sforce.console API is not available. Not running in a Salesforce Console.');
+                                    // Fallback if not in a Console
+                                    console.log('VF Page: Falling back to non-Console navigation methods.');
+                                    if (window.sforce && window.sforce.one) {
+                                        console.log('VF Page: Calling window.sforce.one.back().');
+                                        window.sforce.one.back();
+                                    } else {
+                                        console.log('VF Page: Calling window.history.back().');
+                                        window.history.back();
+                                    }
+                                    console.log('VF Page: Calling window.close() as final fallback.');
+                                    window.close();
+                                }
+                            } else {
+                                console.log('VF Page: closeButtonClicked is true, ignoring subsequent clicks.');
+                            }
+                        } 
+                    },
+                    "lightning",
+                    function(cmp) {
+                        console.log("VF Page: LWC component created in VF page");
+                    } 
+                );
+            }
+        );
+    </script>
+</apex:page>

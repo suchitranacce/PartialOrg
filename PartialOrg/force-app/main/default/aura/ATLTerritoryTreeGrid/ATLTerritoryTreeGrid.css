@@ -1,0 +1,85 @@
+.THIS .font {
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: 18px;
+}
+
+
+
+.THIS .California {
+    color: var(--backgroundColorCalifornia);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .Cardiology {
+    color: var(--backgroundColorCardiology);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .Dermatology {
+    color: var(--backgroundColorDermatology);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .East_Derm {
+    color: var(--backgroundColorEast_Derm);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .East_Neuro {
+    color: var(--backgroundColorEast_Neuro);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .East_onco {
+    color: var(--backgroundColorEast_onco);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .Emergency_Medicine_Terr {
+    color: var(--backgroundColorEmergency_Medicine_Terr);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .Neurology {
+    color: var(--backgroundColorNeurology);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .NewYork {
+    color: var(--backgroundColorNewYork);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .North_Cardio {
+    color: var(--backgroundColorNorth_Cardio);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+                                                                                                                        
+.THIS .South_Cardio {
+    color: var(--backgroundColorSouth_Cardio);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+                                                                                                                        
+.THIS .Oncology {
+    color: var(--backgroundColorOncology);
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.THIS .Pennsylvania {
+    color: var(--backgroundColorPennsylvania);
+    width: 1.4rem;
+    height: 1.4rem;
+}

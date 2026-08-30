@@ -1,0 +1,71 @@
+<aura:component controller="ATLRulesView" implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickAction,lightning:actionOverride" access="global" >
+    
+    <aura:attribute name="rule" type="Rule__c"
+                    default="{ 'sobjectType': 'Rule__c' }"/>
+    <aura:attribute name="accountruleCriterias" type="Rule_Criteria__c[]"/>
+    <aura:attribute name="addressruleCriterias" type="Rule_Criteria__c[]"/>
+    
+    <!-- Initialize component -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <lightning:card title="Rule" iconName="custom:custom14">
+        <div class="slds-p-around_medium">
+            <lightning:input label="Rule Name" value="{!v.rule.Name}" disabled="true" />
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col"><lightning:input label="Start Date" value="{!v.rule.Start_Date__c}" disabled="true" /></div>
+                <div class="slds-col"><lightning:input label="End Date" value="{!v.rule.End_Date__c}" disabled="true" /></div>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col"><lightning:input label="Status" value="{!v.rule.Status__c}" disabled="true" /></div>
+                <div class="slds-col"><lightning:input label="Rule Type" value="{!v.rule.Rule_Type__c}" disabled="true" /></div>
+            </div>
+            <lightning:input label="Territory List" value="{!v.rule.TerritoryList__c}" disabled="true" />
+            <aura:if isTrue="{!v.rule.Rule_Type__c == 'Base'}">
+                <lightning:input label="Account Category" value="{!v.rule.Account_Category__c}" disabled="true" />
+            </aura:if>
+            <aura:if isTrue="{!v.rule.Rule_Type__c == 'Hierarchy'}">
+                <lightning:input label="Account Hierarchy Rule" value="{!v.rule.Account_Hierarchy_Rule__c}" disabled="true" />
+            </aura:if>
+        </div>
+    </lightning:card>
+    
+    <!-- Account Criteria -->
+    <lightning:card title="Account Criteria" iconName="standard:filter_criteria">
+        <aura:iteration items="{!v.accountruleCriterias}" var="criteria" indexVar="index">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col" style="display: none;">
+                    <lightning:input label="Type" value="{!criteria.Type__c}" disabled="true" />
+                </div>
+                <div class="slds-col">
+                    <lightning:input label="Field" value="{!criteria.Field__c}" disabled="true" />
+                </div>
+                <div class="slds-col">
+                    <lightning:input label="Operator" value="{!criteria.Operator__c}" disabled="true" />
+                </div>
+                <div class="slds-col">
+                    <lightning:input label="Value" value="{!criteria.Value__c}" disabled="true" />
+                </div>
+            </div>
+        </aura:iteration>
+    </lightning:card>
+    <!-- Address Criteria -->
+    <lightning:card title="Address Criteria" iconName="standard:filter_criteria">
+        <aura:iteration items="{!v.addressruleCriterias}" var="criteriaAdd" indexVar="index">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col" style="display: none;">
+                    <lightning:input label="Type" value="{!criteriaAdd.Type__c}" disabled="true" />
+                </div>
+                <div class="slds-col">
+                    <lightning:input label="Field" value="{!criteriaAdd.Field__c}" disabled="true" />
+                </div>
+                <div class="slds-col">
+                    <lightning:input label="Operator" value="{!criteriaAdd.Operator__c}" disabled="true" />
+                </div>
+                <div class="slds-col">
+                    <lightning:input label="Value" value="{!criteriaAdd.Value__c}" disabled="true" />
+                </div>
+            </div>
+        </aura:iteration>
+    </lightning:card>
+    
+</aura:component>

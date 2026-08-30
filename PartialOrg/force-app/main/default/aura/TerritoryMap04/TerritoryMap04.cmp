@@ -1,0 +1,50 @@
+<aura:component controller="TerritoryList04_01" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    
+    <aura:attribute name="mapMarkersData" type="Object"/>
+    <aura:attribute name="markersTitleData" type="String" />
+    
+    <aura:attribute name="PageNumber" type="integer" default="1"/>
+    <aura:attribute name="TotalPages" type="integer" default="0"/>
+    <aura:attribute name="TotalRecords" type="integer" default="0"/>
+    <aura:attribute name="RecordStart" type="integer" default="0"/>
+    <aura:attribute name="RecordEnd" type="integer" default="0"/>
+    <aura:attribute name="pageSize" type="integer" default="2"/>
+    
+    <aura:attribute name="Territoryassigned" type="string"/>
+    <aura:attribute name="Display" type="boolean" default = "false"/>
+    
+    <!-- handlers-->
+    <aura:handler name="cmpEvent" event="c:TerritoryMapEvent" action="{!c.hadlerComponentEvent}"/>
+    
+    <lightning:layout pullToBoundary="small">
+        <lightning:layoutItem flexibility = "auto" padding="horizontal-medium">
+            <c:TerritoryMap/>
+        </lightning:layoutItem>
+        <aura:if isTrue="{!v.Display}">
+            <lightning:layoutItem flexibility = "auto" padding="horizontal-small">
+                <lightning:card>
+                    <p class = "font">Accounts of {!v.Territoryassigned} Territory</p>
+                    <lightning:layout pullToBoundary="medium">
+                        <lightning:layoutItem flexibility = "auto" padding="horizontal-small">
+                            <div class="custom-box">
+                                <!-- the map component -->
+                                <lightning:map 
+                                               mapMarkers="{! v.mapMarkersData}"
+                                               markersTitle="{!v.markersTitleData}" />
+                            </div>
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                    <div class="slds-clearfix">
+                        <div class="slds-page-header" role="banner">
+                            <div class="slds-float_right">            
+                                <lightning:button disabled="{!v.PageNumber == 1}" variant="brand" aura:id="prevPage" label="Prev" onclick="{!c.handlePrev}" />            
+                                <lightning:button disabled="{!v.PageNumber == v.TotalPages}" aura:id="nextPage" variant="brand" label="Next" onclick="{!c.handleNext}"/>
+                            </div>
+                            <p>{!v.RecordStart}-{!v.RecordEnd} of {!v.TotalRecords} | Page {!v.PageNumber} of {!v.TotalPages}</p>
+                        </div>
+                    </div>
+                </lightning:card>    
+            </lightning:layoutItem>
+        </aura:if>
+    </lightning:layout>
+</aura:component>

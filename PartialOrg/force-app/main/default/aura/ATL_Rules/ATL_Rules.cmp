@@ -1,0 +1,146 @@
+<aura:component controller="ATLRules" implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickAction,lightning:actionOverride" access="global" >
+    
+    <aura:attribute name="accountFields" type="String[]" />
+    <aura:attribute name="addressFields" type="String[]" />
+    <aura:attribute name="operators" type="String[]" default="['=', '!=', 'IN', 'NOT IN']" />
+    <aura:attribute name="rule" type="Rule__c"
+                    default="{ 'sobjectType': 'Rule__c' }"/>
+    <aura:attribute name="accountruleCriterias" type="Rule_Criteria__c[]"/>
+    <aura:attribute name="addressruleCriterias" type="Rule_Criteria__c[]"/>
+    
+    <aura:attribute name="territories" type="List" />
+    <aura:attribute name="selectedTerritories" type="List" default="[]" />
+    
+    <!-- Initialize component -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <lightning:card title="Rule" iconName="custom:custom14">
+        <div class="slds-p-around_medium">
+            <lightning:input label="Rule Name" value="{!v.rule.Name}" required="true" />
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col"><lightning:input type="date" label="Start Date" value="{!v.rule.Start_Date__c}" required="true" /></div>
+                <div class="slds-col"><lightning:input type="date" label="End Date" value="{!v.rule.End_Date__c}" required="true" /></div>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col">
+                    <!-- Status Picklist -->
+                    <lightning:select label="Status" value="{!v.rule.Status__c}" name="status" required="true">
+                        <option value="">--None--</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </lightning:select>
+                </div>
+                <div class="slds-col">
+                    <!-- Rule Type Picklist -->
+                    <lightning:select label="Rule Type" value="{!v.rule.Rule_Type__c}" name="ruleType" required="true">
+                        <option value="">--None--</option>
+                        <option value="Base">Base</option>
+                        <option value="Hierarchy">Hierarchy</option>
+                    </lightning:select>
+                </div>
+            </div>
+            <lightning:dualListbox aura:id="territoryListbox"
+                                   name="territories"
+                                   label="Select Territories"
+                                   sourceLabel="Available Territories"
+                                   selectedLabel="Selected Territories"
+                                   options="{!v.territories}"
+                                   value="{!v.selectedTerritories}"
+                                   onchange="{!c.handleTerritoryChange}" />
+            <aura:if isTrue="{!v.rule.Rule_Type__c == 'Base'}">
+                <lightning:select label="Account Category" value="{!v.rule.Account_Category__c}" name="accountCategory">
+                    <option value="">--None--</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                    <option value="E">E</option>
+                </lightning:select>
+            </aura:if>
+            <aura:if isTrue="{!v.rule.Rule_Type__c == 'Hierarchy'}">
+                <lightning:select label="Account Hierarchy Rule" value="{!v.rule.Account_Hierarchy_Rule__c}" name="accountHierarchyRule">
+                    <option value="">--None--</option>
+                    <option value="Assign_HCO">Assign HCO</option>
+                    <option value="Assign_HCP">Assign HCP</option>
+                </lightning:select>
+            </aura:if>
+        </div>
+    </lightning:card>
+    
+    <!-- Account Criteria -->
+    <lightning:card title="Account Criteria" iconName="standard:filter_criteria">
+        <aura:iteration items="{!v.accountruleCriterias}" var="criteria" indexVar="index">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col" style="display: none;">
+                    <lightning:select label="Type" value="{!criteria.Type__c}" name="type">
+                        <option value="Account_Criteria">Account Criteria</option>
+                    </lightning:select> 
+                </div>
+                <div class="slds-col">
+                    <lightning:select name="Field" label="Field" value="{!criteria.Field__c}">
+                        <aura:iteration items="{!v.accountFields}" var="field">
+                            <option value="{!field}">{!field}</option>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+                <div class="slds-col">
+                    <lightning:select name="Operator" label="Operator" value="{!criteria.Operator__c}">
+                        <aura:iteration items="{!v.operators}" var="operator">
+                            <option value="{!operator}">{!operator}</option>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+                <div class="slds-col">
+                    <lightning:input name="Value" label="Value" value="{!criteria.Value__c}" />
+                </div>
+                <div class="slds-col">
+                    <lightning:buttonIcon iconName="utility:delete" alternativeText="Delete" onclick="{!c.removeAccountCriteria}" value="{!index}" />
+                </div>
+            </div>
+        </aura:iteration>
+        
+        <lightning:button label="Add Account Criteria" onclick="{!c.addAccountCriteria}" />
+    </lightning:card>
+    <!-- Address Criteria -->
+    <lightning:card title="Address Criteria" iconName="standard:filter_criteria">
+        <aura:iteration items="{!v.addressruleCriterias}" var="criteriaAdd" indexVar="index">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col" style="display: none;">
+                    <lightning:select label="Type" value="{!criteriaAdd.Type__c}" name="type">
+                        <option value="Address_Criteria">Address Criteria</option>
+                    </lightning:select> 
+                </div>
+                <div class="slds-col">
+                    <lightning:select name="Field" label="Field" value="{!criteriaAdd.Field__c}">
+                        <aura:iteration items="{!v.addressFields}" var="field">
+                            <option value="{!field}">{!field}</option>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+                <div class="slds-col">
+                    <lightning:select name="Operator" label="Operator" value="{!criteriaAdd.Operator__c}">
+                        <aura:iteration items="{!v.operators}" var="operator">
+                            <option value="{!operator}">{!operator}</option>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+                <div class="slds-col">
+                    <lightning:input name="Value" label="Value" value="{!criteriaAdd.Value__c}" />
+                </div>
+                <div class="slds-col">
+                    <lightning:buttonIcon iconName="utility:delete" alternativeText="Delete" onclick="{!c.removeAddressCriteria}" value="{!index}" />
+                </div>
+            </div>
+        </aura:iteration>
+        
+        <lightning:button label="Add address Criteria" onclick="{!c.addAddressCriteria}" />
+    </lightning:card>
+    
+    
+    <lightning:card iconName="standard:record_create">
+        <lightning:button label="Save" onclick="{!c.createRule}" />
+        <lightning:button label="Cancel" onclick="{!c.cancel}" />
+    </lightning:card>
+    
+    
+</aura:component>
